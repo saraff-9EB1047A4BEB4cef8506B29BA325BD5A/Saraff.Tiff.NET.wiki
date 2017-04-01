@@ -64,14 +64,14 @@ using(var _stream=File.Open("sample.tif",FileMode.Open)) {
                     // Read Values of Tag
                     for(object _value=_reader.ReadHandle(); _value!=null; _value=_reader.ReadHandle()) {
                         Console.Write("{0} ",_value);
-                        _dict[_tag.TagId](_tag.TagId).Add(_value);
+                        _dict[_tag.TagId].Add(_value);
                     }
                     break;
                 default:
                     // Read Values of Tag
                     for(object _value=_reader.ReadValue(); _value!=null; _value=_reader.ReadValue()) {
                         Console.Write("{0} ",(_value is ulong)?((float)((ulong)_value&0xffffffff)/(float)((ulong)_value>>32)):_value);
-                        _dict[_tag.TagId](_tag.TagId).Add(_value);
+                        _dict[_tag.TagId].Add(_value);
                     }
                     break;
             }
@@ -79,9 +79,9 @@ using(var _stream=File.Open("sample.tif",FileMode.Open)) {
         }
 
         // Read Strips
-        for(int i=0; i<_dict[TiffTags.StripOffsets](TiffTags.StripOffsets).Count; i++) {
+        for(int i=0; i<_dict[TiffTags.StripOffsets].Count; i++) {
             Console.WriteLine("Strip {0}: ",i);
-            var _data=_reader.ReadData((TiffHandle)_dict[TiffTags.StripOffsets](TiffTags.StripOffsets)[i](i)(i),Convert.ToInt64(_dict[TiffTags.StripByteCounts](TiffTags.StripByteCounts)[i](i)(i)));
+            var _data=_reader.ReadData((TiffHandle)_dict[TiffTags.StripOffsets][i],Convert.ToInt64(_dict[TiffTags.StripByteCounts][i]));
             for(int ii=0; ii<_data.Length; ii++) {
                 // Show Data
             }
@@ -91,7 +91,8 @@ using(var _stream=File.Open("sample.tif",FileMode.Open)) {
 ```
 
 **Example of the read a TIFF file**
-{"ImageFileDirectory: 14 tags.
+```
+ImageFileDirectory: 14 tags.
 ImageWidth: { 150 }
 ImageLength: { 160 }
 BitsPerSample: { 8 8 8 }
@@ -108,7 +109,6 @@ Software: { S A R A F F   S O F T W A R E }
 Copyright: { ( c )   S A R A F F   2 0 1 4 }
 
 
-
 Strip 0: 
 
 0000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
@@ -120,5 +120,5 @@ Strip 1:
 0000: 11 00 00 11 00 00 11 00 00 11 00 00 11 00 00 11 
 0010: 00 00 11 00 00 11 00 00 11 00 00 11 00 00 11 00 
 ...
-"}
+```
 [Download File ](Home_1.txt)

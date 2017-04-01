@@ -9,15 +9,15 @@ using(var _stream=File.Create("sample.tif")) {
     var _handle=_writer.WriteHeader(); // Write Header
 
     for(int _page=0; _page<4; _page++) {
-        var _strips=new TiffHandle[16](16);
-        var _stripByteCounts=new uint[16](16);
+        var _strips=new TiffHandle[16];
+        var _stripByteCounts=new uint[16];
         for(byte i=0; i<_strips.Length; i++) {
-            var _buf=new byte[Program._imageWidth**(Program._imageHeight/_strips.Length)**3](Program._imageWidth__(Program._imageHeight__strips.Length)__3);
+            var _buf=new byte[Program._imageWidth*(Program._imageHeight/_strips.Length)*3];
             
             // Generating data ...
 
-            _strips[i](i)=_writer.WriteData(_buf); // Write Strip
-            _stripByteCounts[i](i)=(uint)_buf.Length;
+            _strips[i]=_writer.WriteData(_buf); // Write Strip
+            _stripByteCounts[i]=(uint)_buf.Length;
         }
 
         // Write Image File Directory
@@ -41,8 +41,8 @@ using(var _stream=File.Create("sample.tif")) {
 }
 ```
 
-[[Home_sample.jpg]]
-[[Download Image File | Home_test.tif]]
+![Example of the created a TIFF file ](Home_sample.jpg)
+[Download Image File ](Home_test.tif)
 ## Reader
 ```c#
 using(var _stream=File.Open("sample.tif",FileMode.Open)) {

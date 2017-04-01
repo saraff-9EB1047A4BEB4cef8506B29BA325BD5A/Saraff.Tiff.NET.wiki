@@ -41,8 +41,8 @@ using(var _stream=File.Create("sample.tif")) {
 }
 ```
 
-![Example of the created a TIFF file ](/content/Home_sample.jpg)
-[Download Image File ](/content/Home_test.tif)
+![Example of the created a TIFF file ](content/Home_sample.jpg)
+[Download Image File ](content/Home_test.tif)
 ## Reader
 ```c#
 using(var _stream=File.Open("sample.tif",FileMode.Open)) {
@@ -121,4 +121,4 @@ Strip 1:
 0010: 00 00 11 00 00 11 00 00 11 00 00 11 00 00 11 00 
 ...
 ```
-[Download File ](/content/Home_1.txt)
+[Download File ](content/Home_1.txt)

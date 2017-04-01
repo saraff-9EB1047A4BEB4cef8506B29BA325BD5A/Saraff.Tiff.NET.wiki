@@ -41,8 +41,8 @@ using(var _stream=File.Create("sample.tif")) {
 }
 ```
 
-![Example of the created a TIFF file ](Home_sample.jpg)
-[Download Image File ](Home_test.tif)
+[[Home_sample.jpg]]
+[[Download Image File | Home_test.tif]]
 ## Reader
 ```c#
 using(var _stream=File.Open("sample.tif",FileMode.Open)) {
